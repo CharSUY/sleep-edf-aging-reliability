@@ -1,0 +1,42 @@
+# macOS and editor-local files
+.DS_Store
+.vscode/
+
+# Python-generated files and caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local environments and secrets
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Raw EEG files must remain outside version control
+data/
+*.edf
+*.EDF
+*.bdf
+*.BDF
+
+# Reproducible generated artifacts: regenerate from tracked code and data
+outputs/derived/
+outputs/logs/
+outputs/checkpoints/
+*.log
+
+# Machine-specific validation evidence; sanitize before sharing if needed
+reports/stage1_minimal_read_test.json
+reports/阶段1_正式环境报告.md

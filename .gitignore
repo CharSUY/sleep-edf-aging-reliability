@@ -37,6 +37,5 @@ outputs/logs/
 outputs/checkpoints/
 *.log
 
-# Machine-specific validation evidence; sanitize before sharing if needed
+# Machine-specific validation evidence
 reports/stage1_minimal_read_test.json
-reports/阶段1_正式环境报告.md

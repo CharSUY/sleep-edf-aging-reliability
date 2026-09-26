@@ -21,7 +21,7 @@ def record_row():
 @pytest.fixture
 def fake_readers(monkeypatch):
     def install(sfreq=100.0, channels=None, durations=(60.0,)):
-        if channels == None:
+        if channels is None:
             channels = ["EEG Fpz-Cz", "EEG Pz-Oz"]
         raw = SimpleNamespace(
             info = {"sfreq": sfreq},
@@ -100,7 +100,7 @@ def test_unpaired_record_stops_before_reading(record_row, monkeypatch, tmp_path)
     with pytest.raises(ValueError, match="complete file pair"):
         edf_validation.inspect_one_record(row, tmp_path)
 
-def test_file_erroe_is_not_hiddden(record_row, monkeypatch, tmp_path):
+def test_file_error_is_not_hidden(record_row, monkeypatch, tmp_path):
     def missing_file(*args, **kwargs):
         raise FileNotFoundError("Synthetic missing EDF")
 

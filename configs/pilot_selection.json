@@ -1,0 +1,38 @@
+{
+  "created_utc": "2026-10-22T12:01:12.893440+00:00",
+  "selection_authorized_by_user": true,
+  "seed": 20261022,
+  "algorithm": "numpy.default_rng(seed).choice(sorted(all 78 subject IDs),8,replace=False); retain all available nights",
+  "numpy": "2.4.6",
+  "subjects": [
+    "00",
+    "09",
+    "10",
+    "12",
+    "20",
+    "31",
+    "52",
+    "63"
+  ],
+  "records": [
+    "SC4001E",
+    "SC4002E",
+    "SC4091E",
+    "SC4092E",
+    "SC4101E",
+    "SC4102E",
+    "SC4121E",
+    "SC4122E",
+    "SC4201E",
+    "SC4202E",
+    "SC4311E",
+    "SC4312E",
+    "SC4522E",
+    "SC4631E",
+    "SC4632E"
+  ],
+  "manifest_sha256": "2b4fa7ff0e95d29e1b4d406ea7e436c2b09ab5a870f39b4769904c1880993d66",
+  "pilot_manifest_sha256": "7933ec0b80c36420c274437477456fff6ab182b454fdd92d23cb3664de83d315",
+  "swa_computed_before_selection": false,
+  "selection_uses_age_sex_or_signal_quality": false
+}

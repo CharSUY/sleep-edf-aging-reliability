@@ -1,0 +1,19 @@
+{
+  "protocol_version": "0.2",
+  "frozen": false,
+  "pilot_reviewed": false,
+  "seed": 20261022,
+  "channels": ["EEG Fpz-Cz", "EEG Pz-Oz"],
+  "epoch_seconds": 30,
+  "sfreq": 100,
+  "window_hours": 12,
+  "qc_k": 6,
+  "qc_min_epochs": 5,
+  "min_nrem_minutes": 60,
+  "welch": {"window": "hamming", "nperseg": 400, "noverlap": 200, "nfft": 400, "detrend": "constant", "scaling": "density", "average": "mean"},
+  "candidate_qc_k": [4, 6, 8],
+  "candidate_min_nrem_minutes": [30, 60, 90],
+  "accepted_review_per_night_per_channel": 20,
+  "review_scope": "all target-NREM rejections at k=6 plus fixed random accepted epochs in each channel",
+  "additional_candidates_are_technical_comparisons_only": true
+}

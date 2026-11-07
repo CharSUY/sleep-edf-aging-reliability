@@ -24,6 +24,16 @@ venv/
 # Notebook checkpoints
 .ipynb_checkpoints/
 
+# Local planning and beginner guidance (not for the public repository)
+01_项目Protocol.md
+02_项目执行Instruction.md
+reports/阶段2_人工EEG_QC图形审核参考指南.md
+reports/pilot_qc_report.md
+
+# Local detailed review records and generated pilot evidence
+reports/stage2_manual_eeg_qc_review_ledger.csv
+outputs/stage2_pilot/
+
 # Raw EEG files must remain outside version control
 data/
 *.edf

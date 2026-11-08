@@ -33,6 +33,12 @@ reports/pilot_qc_report.md
 # Local detailed review records and generated pilot evidence
 reports/stage2_manual_eeg_qc_review_ledger.csv
 outputs/stage2_pilot/
+outputs/stage4_*/
+
+# Personal Chinese stage reports; English companion reports are published
+reports/stage3_final_validation_2026-11-07.md
+reports/stage3_protocol_freeze_report.md
+reports/stage4_feature_extraction_report.md
 
 # Raw EEG files must remain outside version control
 data/

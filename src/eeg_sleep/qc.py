@@ -27,6 +27,12 @@ def hard_qc(volts):
 
 
 def add_qc_scores(epochs, k=6, min_epochs=5):
+    """Score upper-tail amplitude and retain hard-pass epochs lacking a reference.
+
+    A missing MAD reference is an audit flag, not artifact evidence. Such
+    target-NREM epochs pass this automated screen when hard QC passed, while
+    keeping ``qc_reference_unavailable`` as their reason for later audit.
+    """
     epochs = epochs.copy()
     for column in ["qc_score", "qc_center", "qc_mad", "qc_reference_n"]:
         epochs[column] = np.nan
@@ -38,7 +44,12 @@ def add_qc_scores(epochs, k=6, min_epochs=5):
         epochs.loc[indices, ["qc_center", "qc_mad", "qc_reference_n"]] = [center, mad, len(values)]
         if len(values) >= min_epochs and mad > 0:
             epochs.loc[indices, "qc_score"] = (values - center) / mad
-    epochs["qc_pass"] = epochs.hard_pass & epochs.stage.isin(TARGET) & epochs.qc_score.notna() & (epochs.qc_score <= k)
+    reference_available = epochs.qc_score.notna()
+    epochs["qc_pass"] = (
+        epochs.hard_pass
+        & epochs.stage.isin(TARGET)
+        & (~reference_available | (epochs.qc_score <= k))
+    )
     epochs["qc_reason"] = np.select(
         [~epochs.hard_pass, ~epochs.stage.isin(TARGET), epochs.qc_score.isna(), epochs.qc_score > k],
         ["hard_failure", "outside_target_nrem", "qc_reference_unavailable", "high_log_ptp"],

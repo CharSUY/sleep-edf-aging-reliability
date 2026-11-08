@@ -54,5 +54,25 @@ def test_qc_groups_separate_stage_and_night_and_one_sided():
 def test_zero_mad_reference_is_explicit():
     df = pd.DataFrame([dict(record_key="a", channel="x",stage="N2",hard_pass=True,ptp_uv=10)]*5)
     result = add_qc_scores(df)
-    assert not result.qc_pass.any()
+    assert result.qc_pass.all()
     assert result.qc_reason.eq("qc_reference_unavailable").all()
+
+
+def test_too_few_reference_epochs_are_retained_and_flagged():
+    df = pd.DataFrame([
+        dict(record_key="a", channel="x", stage="S3", hard_pass=True, ptp_uv=value)
+        for value in [10, 20, 30, 40]
+    ])
+    result = add_qc_scores(df, min_epochs=5)
+    assert result.qc_pass.all()
+    assert result.qc_score.isna().all()
+    assert result.qc_reason.eq("qc_reference_unavailable").all()
+
+
+def test_reference_unavailable_does_not_override_hard_failure():
+    df = pd.DataFrame([
+        dict(record_key="a", channel="x", stage="N2", hard_pass=False, ptp_uv=10)
+    ])
+    result = add_qc_scores(df)
+    assert not result.qc_pass.iloc[0]
+    assert result.qc_reason.iloc[0] == "hard_failure"

@@ -9,7 +9,9 @@ def summarize_epochs(epochs, channel, k=6, min_minutes=60):
     if single.empty or single.epoch_index.duplicated().any() or single.record_key.nunique() != 1:
         raise ValueError("Expected exactly one night and unique channel-epochs")
     target = single.loc[single.stage.isin(TARGET)]
-    accepted = target.loc[target.hard_pass & target.qc_score.notna() & (target.qc_score <= k)]
+    accepted = target.loc[
+        target.hard_pass & (target.qc_score.isna() | (target.qc_score <= k))
+    ]
     sleep = single.loc[single.stage.isin(SLEEP)]
     if sleep.empty:
         raise ValueError("No valid sleep stages")

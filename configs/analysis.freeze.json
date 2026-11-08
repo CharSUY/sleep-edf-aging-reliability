@@ -1,0 +1,12 @@
+{
+  "frozen_utc": "2026-11-07T07:33:50.002610+00:00",
+  "draft_sha256": "cd949fc52c71493396b7003659c976b3b3d4480e112d5192ee7728e5244cdfde",
+  "config_sha256": "181b670415eb7d3a710f0e8028d3275190e816a6413811f64eb4074b4b34cb15",
+  "evidence_sha256": {
+    "protocol": "5252c203e67c37b9a0472ae9e75a8a45b0e4dd0e36f177ada8a3742162c3fcd1",
+    "pilot_report": "e9f8f82847f09763035bf161badd6726fe514e02d2725497349b3ab9efd09aca",
+    "manual_review_ledger": "b5bb261cc69844dca308669001c631d5d77e53523926c86330193c70f38e8e3a"
+  },
+  "reviewer": "user_manual_review",
+  "primary_results_visible_at_freeze": false
+}

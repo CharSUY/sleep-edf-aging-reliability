@@ -1,0 +1,33 @@
+protocol_version: "0.2"
+frozen: false
+pilot_reviewed: false
+reviewer: ""
+protocol_path: "01_项目Protocol.md"
+pilot_report: "reports/pilot_qc_report.md"
+manual_review_ledger: "reports/stage2_manual_eeg_qc_review_ledger.csv"
+epoch_seconds: 30
+sfreq: 100
+channels: ["EEG Fpz-Cz", "EEG Pz-Oz"]
+primary_channel: "EEG Fpz-Cz"
+primary_stages: ["N2", "S3", "S4"]
+swa_band_hz: [0.75, 4.5]
+window_hours: 12
+window_rule: "lights_off_right_limit_with_contiguous_sleep_backtrack"
+min_nrem_minutes: 60
+qc_rule: "stage_channel_log_ptp_raw_mad"
+qc_k: 6
+qc_min_epochs: 5
+qc_high_log_ptp_action: "exclude_pending_auditable_human_override"
+qc_reference_unavailable_action: "retain_and_flag_for_full_qc_audit"
+welch:
+  window: "hamming"
+  nperseg: 400
+  noverlap: 200
+  nfft: 400
+  detrend: "constant"
+  scaling: "density"
+  average: "mean"
+night_swa_aggregation: "median_log10_epoch_swa"
+sws_denominator: ["S1", "N2", "S3", "S4", "REM"]
+random_seed: 20261022
+bootstrap: 5000

@@ -33,3 +33,37 @@ def test_duplicate_epochs_rejected():
     df = example(); df.loc[1, "epoch_index"] = 0
     with pytest.raises(ValueError):
         summarize_epochs(df, "EEG Fpz-Cz")
+
+
+def test_reference_unavailable_epoch_can_be_included_by_final_qc_pass():
+    epochs = pd.DataFrame({
+        "record_key": ["r"] * 4,
+        "channel": ["x"] * 4,
+        "epoch_index": range(4),
+        "stage": ["N2", "N2", "S1", "W"],
+        "hard_pass": [True] * 4,
+        "qc_score": [np.nan, 0.0, np.nan, np.nan],
+        "qc_pass": [True, True, False, False],
+        "swa_uv2": [10.0, 100.0, 1.0, 1.0],
+    })
+    result = summarize_epochs(epochs, "x", min_minutes=1)
+    assert result["n_accepted_epochs"] == 2
+    assert result["valid_nrem_minutes"] == 1
+    assert result["log_swa"] == pytest.approx(np.median([1.0, 2.0]))
+
+
+def test_requested_k_is_applied_while_missing_reference_stays_included():
+    epochs = pd.DataFrame({
+        "record_key": ["r"] * 3,
+        "channel": ["x"] * 3,
+        "epoch_index": range(3),
+        "stage": ["N2"] * 3,
+        "hard_pass": [True] * 3,
+        "qc_score": [np.nan, 5.0, 7.0],
+        "qc_pass": [True, True, False],
+        "swa_uv2": [10.0, 100.0, 1000.0],
+    })
+    strict = summarize_epochs(epochs, "x", k=4, min_minutes=0.5)
+    relaxed = summarize_epochs(epochs, "x", k=8, min_minutes=0.5)
+    assert strict["n_accepted_epochs"] == 1
+    assert relaxed["n_accepted_epochs"] == 3

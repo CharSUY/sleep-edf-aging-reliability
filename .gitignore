@@ -36,6 +36,9 @@ outputs/stage2_pilot/
 outputs/stage4_*/
 outputs/stage5_*/
 outputs/stage6_*/
+outputs/stage7_*/
+outputs/stage8_*/
+outputs/rerun_*/
 
 # Personal Chinese stage reports; English companion reports are published
 reports/stage3_final_validation_2026-11-07.md
@@ -44,6 +47,14 @@ reports/stage4_feature_extraction_report.md
 reports/full_qc_audit.md
 reports/stage5_assisted_review.md
 reports/stage5_review_handoff.md
+reports/stage6_primary_analysis_report.md
+reports/stage7_reliability_report.md
+reports/stage8_sensitivity_report.md
+reports/stage9_final_validation.md
+reports/stage9_acceptance.json
+reports/stage9_publication_audit_zh.md
+reports/portfolio_v1/
+reports/portfolio_rerun/
 
 # Raw EEG files must remain outside version control
 data/

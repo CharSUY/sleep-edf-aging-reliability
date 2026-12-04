@@ -29,6 +29,17 @@ def test_no_accepted_epochs_is_not_zero_swa():
     assert not result["eligible"]
 
 
+def test_alternate_power_and_stage_leave_sleep_denominator_intact():
+    epochs = example().assign(swa_1_4_uv2=[10, 1000, 1, 1, 1, 1])
+    narrow = summarize_epochs(epochs, "EEG Fpz-Cz", power_column="swa_1_4_uv2")
+    n2 = summarize_epochs(epochs, "EEG Fpz-Cz", stages=["N2"], min_minutes=1)
+    assert narrow["log_swa"] == pytest.approx(2)
+    assert narrow["n_accepted_epochs"] == 2
+    assert n2["valid_nrem_minutes"] == 0.5
+    assert not n2["eligible"]
+    assert narrow["sws_pct_tst"] == n2["sws_pct_tst"] == 50
+
+
 def test_duplicate_epochs_rejected():
     df = example(); df.loc[1, "epoch_index"] = 0
     with pytest.raises(ValueError):

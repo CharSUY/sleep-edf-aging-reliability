@@ -1,0 +1,2 @@
+estimate,ci_lower,ci_upper,p_value,percent_change,percent_ci_lower,percent_ci_upper,n_subjects,n_nights,converged,warnings
+-0.05101918960594672,-0.07468579065252069,-0.02735258855937275,2.3874427794427153e-05,-11.08381712483978,-15.799589395607128,-6.103930843818672,78,153,True,
